@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Gen Pad OS 27 — the tablet product.
+      Same core, same signing and same Cinema data layer as the TV build; the shell that
+      draws the iPadOS-style interface lives in tablet/ and is packaged as assets by the
+      `pad` source set. This flavor is a HOME launcher for touch tablets.
+    -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+
+    <application
+        android:name=".pad.PadApp"
+        android:icon="@drawable/genpad_icon"
+        android:label="Gen Pad OS"
+        android:hardwareAccelerated="true"
+        android:resizeableActivity="true"
+        tools:replace="android:name,android:icon,android:label">
+
+        <activity
+            android:name=".pad.PadShellActivity"
+            android:configChanges="@integer/kept_changes"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="unspecified"
+            android:stateNotNeeded="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

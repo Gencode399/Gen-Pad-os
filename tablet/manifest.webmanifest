@@ -1,0 +1,23 @@
+{
+  "name": "Gen Pad OS 27",
+  "short_name": "Gen Pad",
+  "description": "iPadOS 27 görünümünde, dokunmatik tablet için Liquid Glass işletim sistemi.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#05070e",
+  "theme_color": "#05070e",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "assets/img/genpad.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/genpad.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Siri AI", "url": "./index.html", "description": "Siri AI panelini aç" },
+    { "name": "Denetim Merkezi", "url": "./index.html", "description": "Cam tonu ve denetimler" }
+  ]
+}

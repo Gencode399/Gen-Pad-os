@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Gen Pad OS 27</title>
+<meta name="theme-color" content="#05070e">
+<meta name="description" content="Gen Pad OS 27 — iPadOS 27 görünümünde, dokunmatik tablet için Liquid Glass işletim sistemi. Gen TV OS çekirdeği üzerine kuruldu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gen Pad OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/genpad.png">
+<link rel="icon" href="assets/img/genpad.png">
+<link rel="preload" href="assets/fonts/inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/wallpapers/liquid.webp" as="image">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+
+<!-- wallpaper stack: home + lock, cross-faded -->
+<div id="wallpaper" aria-hidden="true">
+  <div class="wp wp-lock" id="wp-lock"></div>
+  <div class="wp wp-home" id="wp-home"></div>
+  <div class="wp-shade"></div>
+  <div class="wp-grain"></div>
+</div>
+
+<div id="screen" class="booting">
+
+  <!-- ── status bar ───────────────────────────────────────────── -->
+  <header id="statusbar">
+    <div class="sb-left">
+      <span id="sb-time">9:41</span>
+      <span id="sb-date">Salı 30 Aralık</span>
+      <span id="sb-siri-live" class="sb-live" hidden>Siri dinliyor</span>
+    </div>
+    <div class="sb-right">
+      <span class="sb-focus" id="sb-focus" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 1 1-9-9Z"/></svg>
+      </span>
+      <span class="sb-net" aria-hidden="true">
+        <svg viewBox="0 0 20 15"><path d="M10 13.6 6.9 9.9a4.9 4.9 0 0 1 6.2 0L10 13.6Z"/><path d="M4.7 7.3a8.4 8.4 0 0 1 10.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2 4.2a12.6 12.6 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".85"/></svg>
+      </span>
+      <span class="sb-batt" aria-label="Pil"><span class="batt-shell"><i id="sb-batt-fill"></i></span><b id="sb-batt-num">87</b></span>
+      <button class="sb-siri-orb" id="siri-orb" aria-label="Siri AI"></button>
+    </div>
+  </header>
+
+  <!-- ── springboard ──────────────────────────────────────────── -->
+  <main id="springboard">
+    <div id="pages" class="pages"></div>
+    <div id="page-dots" class="page-dots"></div>
+    <div id="dock-wrap">
+      <nav id="dock" class="dock glass" aria-label="Dock"></nav>
+    </div>
+    <button id="home-indicator" aria-label="Ana Ekran"></button>
+  </main>
+
+  <!-- ── lock screen ──────────────────────────────────────────── -->
+  <section id="lock" class="lock" aria-label="Kilit ekranı">
+    <div class="lock-top">
+      <div class="lock-clock">
+        <div class="lock-date" id="lock-date">Salı, 30 Aralık</div>
+        <div class="lock-time" id="lock-time">9:41</div>
+      </div>
+      <div class="lock-widgets" id="lock-widgets"></div>
+    </div>
+    <div class="lock-notifs" id="lock-notifs"></div>
+    <div class="lock-bottom">
+      <div class="lock-hint"><span class="swipe-arrow"></span>Kilidi açmak için yukarı kaydır</div>
+      <div class="lock-actions">
+        <button class="lock-btn" data-lock-action="siri" aria-label="Siri AI"></button>
+        <button class="lock-btn" data-lock-action="intelligence" aria-label="Görsel Zekâ"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── overlays ─────────────────────────────────────────────── -->
+  <div id="spotlight" class="overlay" aria-label="Arama"></div>
+  <div id="app-library" class="overlay" aria-label="Uygulama Arşivi"></div>
+  <div id="notification-center" class="overlay" aria-label="Bildirimler"></div>
+  <div id="control-center" class="overlay" aria-label="Denetim Merkezi"></div>
+  <div id="siri-panel" class="overlay" aria-label="Siri AI"></div>
+  <div id="expose" class="overlay" aria-label="Pencereler"></div>
+  <div id="windows" aria-live="polite"></div>
+  <div id="banners"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="edge-glow" aria-hidden="true"></div>
+  <div id="dim" aria-hidden="true"></div>
+  <div id="screen-dim" aria-hidden="true"></div>
+  <div id="modal-layer"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/springboard.js"></script>
+<script src="js/windows.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/controlcenter.js"></script>
+<script src="js/search.js"></script>
+<script src="js/siri.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
